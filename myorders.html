@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MilletMate - My Orders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            background-color: #ffffff;
+            padding: 10px 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 999;
+        }
+
+        .navbar-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .site-name {
+            font-size: 20px;
+            font-weight: bold;
+            color: #1e3d59;
+        }
+
+        .location {
+            display: flex;
+            align-items: center;
+            color: #d60000;
+            font-size: 14px;
+            animation: blink 1s infinite;
+        }
+
+        .location span {
+            margin-left: 5px;
+            color: #555;
+            animation: none;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+        .navbar-center {
+            display: flex;
+            align-items: center;
+            background: #f1f1f1;
+            border-radius: 20px;
+            padding: 5px 10px;
+            flex: 1;
+            max-width: 400px;
+            margin: 10px;
+        }
+
+        .navbar-center input {
+            border: none;
+            outline: none;
+            background: transparent;
+            padding: 6px;
+            flex: 1;
+        }
+
+        .navbar-center i {
+            color: #555;
+        }
+
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .navbar-right a {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            color: #1e3d59;
+            font-size: 15px;
+            gap: 5px;
+            transition: color 0.3s ease;
+        }
+
+        .navbar-right a:hover {
+            color: #ff9900;
+        }
+
+        .navbar-right a i {
+            transition: transform 0.2s ease;
+        }
+
+        .navbar-right a:hover i {
+            transform: scale(1.1);
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 10px;
+            }
+
+            .navbar-center {
+                width: 100%;
+                max-width: none;
+            }
+
+            .navbar-right {
+                justify-content: space-around;
+                flex-wrap: wrap;
+            }
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin: 20px 0 30px;
+            color: #2c5f2d;
+            font-size: 2.5rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .page-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #f71509;
+            border-radius: 2px;
+        }
+
+        .orders-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease;
+        }
+
+        .order-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .order-id {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #1e3d59;
+        }
+
+        .order-date,
+        .order-status {
+            font-size: 0.95rem;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .order-status.pending {
+            color: #ff9f00;
+        }
+
+        .order-status.delivered {
+            color: #388e3c;
+        }
+
+        .order-status.cancelled {
+            color: #f44336;
+        }
+
+        .order-items-list {
+            list-style: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .order-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px dashed #f1f1f1;
+            flex-wrap: wrap;
+        }
+
+        .order-item:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .order-item-image {
+            width: 70px;
+            height: 70px;
+            object-fit: cover;
+            border-radius: 8px;
+            flex-shrink: 0;
+        }
+
+        .order-item-details {
+            flex-grow: 1;
+        }
+
+        .order-item-name {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 5px;
+        }
+
+        .order-item-quantity-price {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .order-total {
+            text-align: right;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #2c5f2d;
+            padding-top: 15px;
+            border-top: 1px solid #eee;
+        }
+
+        .empty-orders {
+            text-align: center;
+            padding: 50px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        /* User Dropdown */
+        .user-dropdown {
+            position: relative;
+        }
+
+        .user-dropdown:hover .dropdown-menu {
+            display: block;
+        }
+
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            right: 0;
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+            min-width: 180px;
+            z-index: 1000;
+        }
+
+        .dropdown-menu a {
+            display: flex;
+            align-items: center;
+            padding: 12px 15px;
+            color: #333;
+            text-decoration: none;
+            gap: 10px;
+        }
+
+        .dropdown-menu a:hover {
+            background: #f9f9f9;
+            color: #f71509;
+        }
+
+        /* Popup modals */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h2 {
+            color: #2c5f2d;
+            margin-bottom: 20px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .modal button {
+            padding: 12px 20px;
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .modal button:hover {
+            background: #204d22;
+        }
+
+        /* Modal styles (copied from index.html/cart.html for consistency) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .modal {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .modal h2 {
+            color: #2c5f2d;
+            margin-bottom: 20px;
+        }
+
+        .modal input {
+            width: 100%;
+            padding: 12px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+        }
+
+        .modal button {
+            padding: 12px 20px;
+            background: #2c5f2d;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .modal button:hover {
+            background: #204d22;
+        }
+
+        .footer {
+            background-color: #031036;
+            color: #fff;
+            padding: 40px 20px 0;
+            font-family: 'Poppins', sans-serif;
+            margin-top: 50px;
+            /* Add some space above the footer */
+        }
+
+        .footer-logo {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 20px;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .footer-column {
+            flex: 1 1 200px;
+            min-width: 200px;
+        }
+
+        .footer-column h3 {
+            color: #c3c1b9;
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 8px;
+            cursor: pointer;
+        }
+
+        .footer-column ul li:hover {
+            text-decoration: underline;
+        }
+
+        .footer-column p {
+            margin: 8px 0;
+        }
+
+        .footer-column i {
+            margin-right: 8px;
+        }
+
+        .footer-column input {
+            padding: 8px;
+            width: 80%;
+            border: none;
+            border-radius: 4px;
+            margin-bottom: 8px;
+        }
+
+        .footer-column button {
+            background-color: #1d9b09;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            color: #000;
+        }
+
+        .footer-column button:hover {
+            background-color: #059011;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding: 15px 0 20px;
+            border-top: 1px solid #444;
+        }
+
+        .footer-bottom p {
+            margin: 5px 0;
+        }
+
+        .follow-text {
+            font-size: 14px;
+            color: #faf9f6;
+            font-weight: 500;
+        }
+
+        .social-icons {
+            margin-top: 8px;
+        }
+
+        .social-icons a {
+            color: #fff;
+            margin: 0 10px;
+            font-size: 18px;
+            transition: transform 0.3s ease;
+            text-decoration: none;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.2);
+            color: #fefefd;
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="navbar-left">
+            <div class="logo-img">
+                <img src="logo-removebg-preview (1).png" alt="MilletMate Logo">
+            </div>
+            <div class="site-name">MilletMate</div>
+            <div class="location">
+                <i class="fas fa-map-marker-alt"></i>
+                <span>Chennai, IN</span>
+            </div>
+        </div>
+
+        <div class="navbar-center">
+            <input type="text" placeholder="Search for millets, categories..." />
+            <i class="fas fa-search"></i>
+        </div>
+
+        <div class="navbar-right">
+            <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+            <a href="PLP.html"><i class="fas fa-th-large"></i><span>Categories</span></a>
+            <a href="cart.html"><i class="fas fa-shopping-cart"></i><span>Cart</span></a>
+
+            <div class="user-dropdown">
+                <a href="javascript:void(0);">
+                    <i class="fas fa-user"></i> <span>User</span>
+                </a>
+                <div class="dropdown-menu">
+                    <a href="javascript:void(0);" onclick="openSignup()"><i class="fas fa-user-plus"></i> Sign Up</a>
+                    <a href="myorders.html"><i class="fas fa-box"></i> My Orders</a>
+                    <a href="cart.html"><i class="fas fa-shopping-bag"></i> My Cart</a>
+                    <a href="javascript:void(0);" onclick="openLogout()"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <h1 class="page-title">My Orders</h1>
+
+    <div class="container">
+        <div class="orders-list" id="orders-list-container">
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="signupModal">
+        <div class="modal">
+            <h2>Welcome to MilletMate</h2>
+            <input type="text" placeholder="Enter Mobile Number" />
+            <button onclick="closeSignup()">Send OTP</button>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="logoutModal">
+        <div class="modal">
+            <h2>Are you sure you want to logout?</h2>
+            <button onclick="closeLogout()">Confirm</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-column logo-column">
+            <img src="logo-removebg-preview (1).png" alt="MilletMate Logo" class="footer-logo">
+        </div>
+        <div class="footer-container">
+            <div class="footer-column">
+                <h3>Our Location</h3>
+                <p><i class="fa fa-map-marker"></i> 123 Millet Street, Chennai</p>
+                <p><i class="fa fa-phone"></i> +91 98765 43210</p>
+                <p><i class="fa fa-envelope"></i> info@milletmate.in</p>
+            </div>
+
+            <div class="footer-column">
+                <h3>Top Categories</h3>
+                <ul>
+                    <li>Whole Grains</li>
+                    <li>Instant Mixes</li>
+                    <li>Baby Food</li>
+                    <li>Millet Snacks</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>About Us</h3>
+                <ul>
+                    <li>Our Story</li>
+                    <li>Privacy Policy</li>
+                    <li>Terms & Conditions</li>
+                    <li>Contact</li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Newsletter</h3>
+                <p>Subscribe to get latest millet updates.</p>
+                <input type="email" placeholder="Your Email">
+                <button>Subscribe</button>
+            </div>
+        </div>
+
+      <div class="footer-bottom">
+  <p>&copy; 2025 MilletMate. All rights reserved.</p>
+  <p class="follow-text">Follow us on</p>
+  <div class="social-icons">
+    <a href="#">
+      <img src="facebook (1).png" alt="" width="24" height="24">
+    </a>
+    <a href="#">
+      <img src="instagram (2).png" alt="" width="24" height="24">
+    </a>
+    <a href="#">
+      <img src="twitter.png" alt="" width="24" height="24">
+    </a>
+    <a href="#">
+      <img src="video.png" alt="" width="24" height="24">
+    </a>
+  </div>
+</div>
+    </footer>
+
+    <script>
+        const ordersListContainer = document.getElementById('orders-list-container');
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderOrders();
+        });
+
+        function getMyOrders() {
+            return JSON.parse(localStorage.getItem('myOrders')) || [];
+        }
+
+        function renderOrders() {
+            const orders = getMyOrders();
+            ordersListContainer.innerHTML = ''; // Clear previous content
+
+            if (orders.length === 0) {
+                ordersListContainer.innerHTML = `
+                    <div class="empty-orders">
+                        <i class="fas fa-box-open" style="font-size: 3rem; color: #ccc; margin-bottom: 15px;"></i>
+                        <h2 style="color: #555;">No orders yet!</h2>
+                        <p style="color: #888;">Start shopping to see your orders here.</p>
+                        <a href="index.html" style="display: inline-block; margin-top: 20px; padding: 10px 20px; background: #2c5f2d; color: white; text-decoration: none; border-radius: 5px;">Go to Shop</a>
+                    </div>
+                `;
+                return;
+            }
+
+            orders.forEach(order => {
+                const orderCard = document.createElement('div');
+                orderCard.classList.add('order-card');
+                orderCard.innerHTML = `
+                    <div class="order-header">
+                        <span class="order-id">Order ID: ${order.orderId}</span>
+                        <span class="order-date">Date: ${order.orderDate}</span>
+                        <span class="order-status ${order.status.toLowerCase()}">Status: ${order.status}</span>
+                    </div>
+                    <ul class="order-items-list">
+                        ${order.items.map(item => `
+                            <li class="order-item">
+                                <img src="${item.image}" alt="${item.name}" class="order-item-image">
+                                <div class="order-item-details">
+                                    <div class="order-item-name">${item.name}</div>
+                                    <div class="order-item-quantity-price">Quantity: ${item.quantity} | Price: ₹${item.price.toFixed(2)} each</div>
+                                </div>
+                            </li>
+                        `).join('')}
+                    </ul>
+                    <div class="order-total">
+                        Order Total: ₹${order.total.toFixed(2)}
+                    </div>
+                `;
+                ordersListContainer.appendChild(orderCard);
+            });
+        }
+
+        // Modal functions (Signup, Logout) - copied for consistency
+        function openSignup() {
+            document.getElementById('signupModal').style.display = 'flex';
+        }
+
+        function closeSignup() {
+            document.getElementById('signupModal').style.display = 'none';
+        }
+
+        function openLogout() {
+            document.getElementById('logoutModal').style.display = 'flex';
+        }
+
+        function closeLogout() {
+            document.getElementById('logoutModal').style.display = 'none';
+        }
+    </script>
+</body>
+
+</html>

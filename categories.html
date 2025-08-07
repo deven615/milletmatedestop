@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MilletMate Categories</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <div class="navbar-left">
+      <div class="logo-img">
+        <img src="logo-removebg-preview (1).png" alt="" />
+      </div>
+      <div class="site-name">MilletMate</div>
+      <div class="location">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Chennai, IN</span>
+      </div>
+    </div>
+
+    <div class="navbar-center">
+      <input type="text" placeholder="Search for millets, categories..." />
+      <i class="fas fa-search"></i>
+    </div>
+
+    <div class="navbar-right">
+      <a href="index.html"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="#"><i class="fas fa-th-large"></i><span>Categories</span></a>
+      <a href="#"><i class="fas fa-shopping-cart"></i><span>Cart</span></a>
+      <a href="javascript:void(0);" onclick="openLogin()">
+        <i class="fas fa-user"></i><span>Login</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Page Layout: Filter + Products -->
+  <div class="page-layout">
+    <!-- FILTER SIDEBAR -->
+    <aside class="filter-sidebar">
+      <!-- Heading with Clear All -->
+      <div class="filter-header">
+        <h3>Filter</h3>
+        <button id="clear-filters" class="clear-btn">Clear All</button>
+      </div>
+
+      <!-- Sort By Dropdown -->
+      <div class="filter-group">
+        <label for="sort">Sort By</label>
+        <select id="sort" class="filter-select">
+          <option>Relevance</option>
+          <option>Price: Low</option>
+          <option>Price: High</option>
+          <option>Popular</option>
+          <option>Rating</option>
+          <option>Newest</option>
+          <option>Discount</option>
+        </select>
+      </div>
+
+      <!-- Categories -->
+      <div class="filter-group">
+        <h4>Categories</h4>
+        <div class="checkbox-group">
+          <label><input type="checkbox" /> Whole Millets</label>
+          <label><input type="checkbox" /> Snacks</label>
+          <label><input type="checkbox" /> Biscuits</label>
+          <label><input type="checkbox" /> Instant Mixes</label>
+        </div>
+      </div>
+
+      <!-- Price Filter -->
+      <div class="filter-group">
+        <h4>Price Range</h4>
+        <div class="slider-container">
+          <div class="slider-track"></div>
+          <div class="slider">
+            <input type="range" id="min-price" min="0" max="1000" value="100" />
+            <input type="range" id="max-price" min="0" max="1000" value="900" />
+          </div>
+        </div>
+        <div class="price-inputs">
+          <input type="number" id="price-min-input" value="100" />
+          <input type="number" id="price-max-input" value="900" />
+        </div>
+      </div>
+
+      <!-- Availability -->
+      <div class="filter-group">
+        <label for="availability">Availability</label>
+        <select id="availability" class="filter-select">
+          <option>Out of Stock</option>
+          <option>New Arrival</option>
+        </select>
+      </div>
+
+      <!-- Delivery Options -->
+      <div class="filter-group">
+        <label for="delivery">Delivery</label>
+        <select id="delivery" class="filter-select">
+          <option>Quick Delivery</option>
+          <option>Free Delivery</option>
+        </select>
+      </div>
+    </aside>
+    
+
+  
+  </div>
+</section>
+
+
+  
+     
+
+      </div>
+    </section>
+  </div>
+</body>
+</html>
